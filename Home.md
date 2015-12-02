@@ -5,7 +5,7 @@ Selecting all
 -------------
 
 ```js
-require(['codemirror/keymap/vim], function() {
+require(['codemirror/keymap/vim'], function() {
    CodeMirror.Vim.map("<C-a>", "ggVG", "normal");
 });
 ````
