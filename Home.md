@@ -5,7 +5,7 @@ Selecting all
 -------------
 
 ```js
-require(['nbextensions/vim_binding/vim_binding'], function() {
+require(['codemirror/keymap/vim], function() {
    CodeMirror.Vim.map("<C-a>", "ggVG", "normal");
 });
 ````
@@ -14,7 +14,7 @@ Adding custom actions
 --------------------
 
 ```js
-require(['nbextensions/vim_binding/vim_binding'], function() {
+require(['codemirror/keymap/vim'], function() {
   // a
   CodeMirror.Vim.defineAction("hello", function(){console.log("hello")});
   // 'a' is the key you map the action to
