@@ -1,5 +1,18 @@
 This wiki is a place to share snippets that enhance the usability of the vim - IPython integration, but aren't so general that they are part of the binding.
 
+Emacs like binding in Insert Mode
+---------------------------------------
+```js
+require(['codemirror/keymap/vim'], function() {
+  // Emacs like binding
+  CodeMirror.Vim.map("<C-a>", "<Esc>^i", "insert");
+  CodeMirror.Vim.map("<C-e>", "<Esc>$a", "insert");
+  CodeMirror.Vim.map("<C-f>", "<Esc>lwi", "insert");
+  CodeMirror.Vim.map("<C-b>", "<Esc>lbi", "insert");
+  CodeMirror.Vim.map("<C-d>", "<Esc>lxi", "insert");
+});
+```
+
 Move around in Insert mode with Ctrl-h/j/k/l
 ---------------------------------------
 
