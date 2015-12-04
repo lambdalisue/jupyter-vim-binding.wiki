@@ -62,6 +62,35 @@ require(['codemirror/keymap/vim'], function() {
 });
 ````
 
+Show trailing spaces
+-----------------------
+
+```js
+// custom.js
+require([
+  'base/js/namespace',
+  'notebook/js/cell',
+  'codemirror/addon/edit/trailingspace'
+], function(ns, cell) {
+  var cm_config = cell.Cell.options_default.cm_config;
+  cm_config.showTrailingSpace = true;
+
+  ns.notebook.get_cells().map(function(cell) {
+    var cm = cell.code_mirror;
+    if (cm) {
+      cm.setOption('showTrailingSpace', true);
+    }
+  });
+});
+```
+
+```css
+/* custom.css */
+.cm-trailingspace {
+  border-bottom: 1px solid #ccc;
+}
+```
+
 Adding custom actions
 --------------------
 
