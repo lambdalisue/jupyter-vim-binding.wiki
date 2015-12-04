@@ -1,6 +1,6 @@
 This wiki is a place to share snippets that enhance the usability of the vim - IPython integration, but aren't so general that they are part of the binding.
 
-Move around in Insert mode with Ctrl-X
+Move around in Insert mode with Ctrl-h/j/k/l
 ---------------------------------------
 
 ```js
