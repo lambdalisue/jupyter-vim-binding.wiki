@@ -1,9 +1,25 @@
 This wiki is a place to share snippets that enhance the usability of the vim - IPython integration, but aren't so general that they are part of the binding.
 
+Swap j/k and gj/gk
+---------------------------------------
+```js
+require([
+  'nbextensions/vim_binding/vim_binding',   // depends your installation
+], function() {
+  // Swap j/k and gj/gk (Note that <Plug> mappings)
+  CodeMirror.Vim.map("j", "<Plug>(vim-binding-gj)", "normal");
+  CodeMirror.Vim.map("k", "<Plug>(vim-binding-gk)", "normal");
+  CodeMirror.Vim.map("gj", "<Plug>(vim-binding-j)", "normal");
+  CodeMirror.Vim.map("gk", "<Plug>(vim-binding-k)", "normal");
+});
+```
+
 Emacs like binding in Insert Mode
 ---------------------------------------
 ```js
-require(['codemirror/keymap/vim'], function() {
+require([
+  'nbextensions/vim_binding/vim_binding',
+], function() {
   // Emacs like binding
   CodeMirror.Vim.map("<C-a>", "<Esc>^i", "insert");
   CodeMirror.Vim.map("<C-e>", "<Esc>$a", "insert");
@@ -17,7 +33,9 @@ Move around in Insert mode with Ctrl-h/j/k/l
 ---------------------------------------
 
 ```js
-require(['codemirror/keymap/vim'], function() {
+require([
+  'nbextensions/vim_binding/vim_binding',
+], function() {
   // Use Ctrl-h/l/j/k to move around in Insert mode
   CodeMirror.Vim.defineAction('[i]<C-h>', function(cm) {
     var head = cm.getCursor();
@@ -57,7 +75,9 @@ Selecting all
 -------------
 
 ```js
-require(['codemirror/keymap/vim'], function() {
+require([
+  'nbextensions/vim_binding/vim_binding',
+], function() {
    CodeMirror.Vim.map("<C-a>", "ggVG", "normal");
 });
 ````
