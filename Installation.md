@@ -87,6 +87,6 @@ Once after you have installed jupyter-vim-binding, restart your Jupyter server a
 Jupyter.utils.load_extensions('vim_binding/vim_binding');
 ```
 
-Then 
+[Jupyter Notebook]: https://jupyter.org/
 [IPython Notebook]: http://ipython.org/notebook.html
 [IPython-notebook-extensions]: https://github.com/ipython-contrib/IPython-notebook-extensions
