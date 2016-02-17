@@ -1,5 +1,3 @@
-# Concept
-
 This extension is desiged to provide a Vim like environment in Jupyter notebook.
 The basic concept of the extension is:
 
