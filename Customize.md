@@ -66,8 +66,11 @@ require([
   // otherwise it would trigger browser shortcuts
   CodeMirror.Vim.map("<C-h>", "h", "normal");
   CodeMirror.Vim.map("<C-l>", "l", "normal");
-  CodeMirror.Vim.map("<C-j>", "j", "normal");
-  CodeMirror.Vim.map("<C-k>", "k", "normal");
+  // Updated for v2.0.0
+  // While jupyter-vim-binding use <C-j>/<C-k> to move around cell
+  // The following key mappings should not be defined
+  //CodeMirror.Vim.map("<C-j>", "j", "normal");
+  //CodeMirror.Vim.map("<C-k>", "k", "normal");
 });
 ```
 
