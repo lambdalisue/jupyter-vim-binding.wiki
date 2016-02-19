@@ -1,6 +1,6 @@
 - [[Home]]
 - For extension users
   - [[Installation]]
-  - [[Customize]]
+  - [[Customization]]
 - For contributers
   - [[Concept]]
