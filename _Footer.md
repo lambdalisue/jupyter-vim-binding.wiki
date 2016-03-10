@@ -10,7 +10,7 @@
         });
         CodeMirror.Vim.mapCommand("gc", "operator", "comment_op", {});
 
-        // How to provide gcc mapping? These don't seem to work.
+        // How to provide gcc mapping to toggle comment on current line? These don't seem to work.
         // CodeMirror.Vim.mapCommand("gcc", "operator", "comment_op", {context: "normal"});
         // CodeMirror.Vim.map("gcc", "gcl", "normal");
         // CodeMirror.Vim.map("gcc", "Vgc", "normal");
