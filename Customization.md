@@ -133,8 +133,7 @@ Adding custom operators
 // (similar to commentary by Tim Pope)
 require(['nbextensions/vim_binding/vim_binding'], function() {
     CodeMirror.Vim.defineOperator("comment_op", function(cm, args, ranges) {
-        var from = ranges[0].anchor.line, to = ranges[0].anchor.line;
-        cm.toggleComment(from, to);
+        cm.toggleComment();
     });
     CodeMirror.Vim.mapCommand("gc", "operator", "comment_op", {});
 
