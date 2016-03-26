@@ -85,8 +85,9 @@ require([
 });
 ````
 
-Enable <C-c> mapping to exit insert mode
+Enable `<C-c>` mapping to exit insert mode
 ---
+The default configuration adds a setting to ignore the <C-c> chord. The following code removes that setting and provides a mapping.
 ```js
 // enable the 'Ctrl-C' mapping
 // change the code mirror configuration
