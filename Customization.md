@@ -85,6 +85,53 @@ require([
 });
 ````
 
+Enable <C-c> mapping to exit insert mode
+---
+```js
+// enable the 'Ctrl-C' mapping
+// change the code mirror configuration
+var cm_config = require("notebook/js/cell").Cell.options_default.cm_config;
+delete cm_config.extraKeys['Ctrl-C'];
+// change settings for existing cells
+Jupyter.notebook.get_cells().map(function(cell) {
+    var cm = cell.code_mirror;
+    if (cm) {
+        delete cm.getOption('extraKeys')['Ctrl-C'];
+    }
+});
+// map the keys
+CodeMirror.Vim.map("<C-c>", "<Esc>", "insert");
+```
+
+Run cell scrolls the cell to top (scroll output into view)
+---
+```js
+// override two relevant actions by inserting a scroll-cell-top action
+Jupyter.keyboard_manager.actions.register({
+    'help': 'run selected cells',
+    'handler': function(env, event) {
+        env.notebook.command_mode();
+        var actions = Jupyter.keyboard_manager.actions;
+        actions.call('jupyter-notebook:run-cell', event, env);
+        actions.call('jupyter-notebook:scroll-cell-top', event, env);
+        env.notebook.edit_mode();
+    }
+}, 'run-cell', 'vim-binding');
+
+Jupyter.keyboard_manager.actions.register({
+    'help': 'run selected cells',
+    'handler': function(env, event) {
+        env.notebook.command_mode();
+        var actions = Jupyter.keyboard_manager.actions;
+        actions.call('jupyter-notebook:run-cell', event, env);
+        actions.call('jupyter-notebook:scroll-cell-top', event, env);
+        actions.call('jupyter-notebook:select-next-cell', event, env);
+        env.notebook.edit_mode();
+    }
+}, 'run-cell-and-select-next', 'vim-binding');
+```
+
+
 Show trailing spaces
 -----------------------
 
