@@ -1,5 +1,14 @@
 This wiki is a place to share snippets that enhance the usability of the vim - IPython integration, but aren't so general that they are part of the binding.
 
+Disable automatic insertion of matching braces, brackets, and parentheses
+----------------------------------------------
+
+Add the following to ~/.jupyter/custom/custom.js, in order to disable the automatic insertion of closing braces, brackets, and parentheses:
+
+```js
+IPython.CodeCell.options_default.cm_config.autoCloseBrackets = false;
+```
+
 Swap j/k and gj/gk
 ---------------------------------------
 ```js
