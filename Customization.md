@@ -37,7 +37,7 @@ require([
   CodeMirror.Vim.map("<C-f>", "<Esc>2li", "insert");
   CodeMirror.Vim.map("<C-b>", "<Esc>i", "insert");
   CodeMirror.Vim.map("<C-d>", "<Esc>lxi", "insert");
-  CodeMirror.Vim.map("<C-h>", "<Esc>xa", "insert");
+  CodeMirror.Vim.map("<C-h>", "<Esc>xi", "insert");
 });
 ```
 
