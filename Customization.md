@@ -32,9 +32,12 @@ require([
   // Emacs like binding
   CodeMirror.Vim.map("<C-a>", "<Esc>^i", "insert");
   CodeMirror.Vim.map("<C-e>", "<Esc>$a", "insert");
-  CodeMirror.Vim.map("<C-f>", "<Esc>lwi", "insert");
-  CodeMirror.Vim.map("<C-b>", "<Esc>lbi", "insert");
+  //CodeMirror.Vim.map("<C-f>", "<Esc>lwi", "insert"); // This seems more likely to M-f (move forward one word)
+  //CodeMirror.Vim.map("<C-b>", "<Esc>lbi", "insert"); // This seems more likely to M-b (move backward one word)
+  CodeMirror.Vim.map("<C-f>", "<Esc>2li", "insert");
+  CodeMirror.Vim.map("<C-b>", "<Esc>i", "insert");
   CodeMirror.Vim.map("<C-d>", "<Esc>lxi", "insert");
+  CodeMirror.Vim.map("<C-h>", "<Esc>xi", "insert");
 });
 ```
 
