@@ -53,7 +53,7 @@ $ git clone https://github.com/lambdalisue/jupyter-vim-binding vim_binding
 # You may need the following to create the directoy
 $ mkdir -p $(jupyter --data-dir)/nbextensions/vim_binding
 # Not download a plugin file
-$ jupyter nbextension install https://rawgithub.com/lambdalisue/jupyter-vim-binding/master/vim-binding.js --nbextensions=$(jupyter --data-dir)/nbextensions/vim_binding/vim_binding
+$ jupyter nbextension install https://raw.githubusercontent.com/lambdalisue/jupyter-vim-binding/master/vim_binding.js --nbextensions=$(jupyter --data-dir)/nbextensions/vim_binding/vim_binding
 ```
 
 **On Linux**, either command should create a new file under `~/.local/share/jupyter/nbextensions/vim_binding`
