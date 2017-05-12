@@ -3,7 +3,7 @@ This wiki is a place to share snippets that enhance the usability of the vim - I
 Disable automatic insertion of closing brackets and quotes
 ----------------------------------------------
 
-Jupyter automatically pairs the delimiters ([{'" when typed in code cells. Add the following to ~/.jupyter/custom/custom.js to disable this feature:
+Jupyter automatically pairs the delimiters ( [ { ' " when typed in code cells. Add the following to ~/.jupyter/custom/custom.js to disable this feature:
 
 ```js
 IPython.CodeCell.options_default.cm_config.autoCloseBrackets = false;
