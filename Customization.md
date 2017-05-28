@@ -99,6 +99,17 @@ require([
 });
 ````
 
+Map `Y` to `yy` in insert mode
+---
+
+```js
+require([
+  'nbextensions/vim_binding/vim_binding',
+], function() {
+   CodeMirror.Vim.map("Y", "yy", "normal");
+});
+````
+
 Enable `<C-c>` mapping to exit insert mode
 ---
 The default configuration adds a setting to ignore the <C-c> chord. The following code removes that setting and provides a mapping.
