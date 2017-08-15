@@ -40,7 +40,7 @@ First of all, clone or download the repository into Jupyter's data directory by 
 ### By using git clone (recommended)
 
 ```bash
-# You may need the following to create the directoy
+# You may need the following to create the directory
 $ mkdir -p $(jupyter --data-dir)/nbextensions
 # Now clone the repository
 $ cd $(jupyter --data-dir)/nbextensions
