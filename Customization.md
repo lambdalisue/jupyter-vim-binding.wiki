@@ -157,7 +157,7 @@ Jupyter.keyboard_manager.actions.register({
     }
 }, 'run-and-next-and-top', 'vim-binding');
 
-// Add Jupyter Keymap
+// Add two keyboard shortcuts for the new actions
 require([
   'nbextensions/vim_binding/vim_binding',
   'base/js/namespace',
