@@ -132,7 +132,7 @@ CodeMirror.Vim.map("<C-c>", "<Esc>", "insert");
 Run cell scrolls the cell to top (scroll output into view)
 ---
 ```js
-// override two relevant actions by inserting a scroll-cell-top action
+// Run and scroll to top
 Jupyter.keyboard_manager.actions.register({
     'help': 'run selected cells',
     'handler': function(env, event) {
@@ -142,8 +142,9 @@ Jupyter.keyboard_manager.actions.register({
         actions.call('jupyter-notebook:scroll-cell-top', event, env);
         env.notebook.edit_mode();
     }
-}, 'run-cell', 'vim-binding');
+}, 'run-and-top', 'vim-binding');
 
+// Run and scroll to top and select next
 Jupyter.keyboard_manager.actions.register({
     'help': 'run selected cells',
     'handler': function(env, event) {
@@ -154,7 +155,24 @@ Jupyter.keyboard_manager.actions.register({
         actions.call('jupyter-notebook:select-next-cell', event, env);
         env.notebook.edit_mode();
     }
-}, 'run-cell-and-select-next', 'vim-binding');
+}, 'run-and-next-and-top', 'vim-binding');
+
+// Add Jupyter Keymap
+require([
+  'nbextensions/vim_binding/vim_binding',
+  'base/js/namespace',
+], function(vim_binding, ns) {
+  // Add post callback
+  vim_binding.on_ready_callbacks.push(function(){
+    var km = ns.keyboard_manager;
+    // Indicate the key combination to run the commans
+    km.edit_shortcuts.add_shortcut('ctrl-enter', 'vim-binding:run-and-top', true);
+    km.edit_shortcuts.add_shortcut('shift-enter', 'vim-binding:run-and-next-and-top', true);
+    // Update Help
+    km.edit_shortcuts.events.trigger('rebuild.QuickHelp');
+  });
+});
+
 ```
 
 
