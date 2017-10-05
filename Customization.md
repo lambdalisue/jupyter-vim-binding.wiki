@@ -241,6 +241,22 @@ require(['base/js/namespace'], function(ns) {
 });
 ```
 
+Using `:q` to leave *Vim mode* and re-enter *Jupyter mode*
+------------------------------------------------------------
+
+```js
+require([
+	'base/js/namespace',
+	'codemirror/keymap/vim',
+	'nbextensions/vim_binding/vim_binding'
+], function(ns) {
+	CodeMirror.Vim.defineEx("quit", "q", function(cm){
+		ns.notebook.command_mode();
+		ns.notebook.focus_cell();
+	});
+});
+```
+
 Powerful resources
 -------------------
 
