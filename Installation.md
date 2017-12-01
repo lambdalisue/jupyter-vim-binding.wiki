@@ -10,6 +10,9 @@ The project simplifies the task of maintaining multiple extensions as, all exten
 Follow the instructions at https://github.com/ipython-contrib/IPython-notebook-extensions#installation.
 In a nutshell, clone the repository and run `python setup.py install` to install as a local user.
 
+## Activate the extensions configurator
+`jupyter nbextensions_configurator enable --user`
+
 ## Add *vim_binding* to IPython-notebook-extensions
 
 Once you have installed IPython-notebook-extensions, run the following from a shell (e.g. bash):
