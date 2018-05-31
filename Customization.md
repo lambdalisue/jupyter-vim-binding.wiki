@@ -276,6 +276,29 @@ require([
 });
 ```
 
+Define Ctrl+[ as a synonym for Esc (for leaving insert mode to normal mode, and leaving normal mode to Jupyter mode)
+---
+This synonym is a useful and popular way to reduce how far your hands must go from home row (see [here](http://vim.wikia.com/wiki/Avoid_the_escape_key) and [here](https://eklitzke.org/esc-is-ctrl-%5B)). It is set up by default in most terminals, and for gVim, a mapping was set up specifically to reproduce the terminal behavior.
+
+```js
+require([
+  'nbextensions/vim_binding/vim_binding',
+  'base/js/namespace',
+], function(vim_binding, ns) {
+  // Add post callback
+  vim_binding.on_ready_callbacks.push(function(){
+    var km = ns.keyboard_manager;
+    // Indicate the key combination to run the commands
+    km.edit_shortcuts.add_shortcut('ctrl-[', CodeMirror.prototype.leaveInsertMode, true);
+    km.edit_shortcuts.add_shortcut('shift-ctrl-[', CodeMirror.prototype.leaveNormalMode, true);
+
+    // Update help
+    km.edit_shortcuts.events.trigger('rebuild.QuickHelp');
+  });
+});
+```
+
+
 Powerful resources
 -------------------
 
